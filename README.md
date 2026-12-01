@@ -1,6 +1,6 @@
 # Curriculum Vitae — Tianchi Yu
 
-This repository contains the curriculum vitae of **Tianchi Yu**, written in LaTeX.
+This repository contains the curriculum vitae of **Tianchi Yu**.
 
 ## Downloads
 
