@@ -1,0 +1,159 @@
+
+% !TeX program = xelatex
+\documentclass[12pt,a4paper]{report}
+\usepackage{ctex}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{datetime}
+\usepackage{fancyhdr}
+\usepackage{geometry}
+\usepackage{titlesec}
+\usepackage{framed}
+\usepackage{color}
+\usepackage{tabto}
+\usepackage{enumitem}
+\usepackage{tabularx}
+
+%\usepackage{crimson}    % serif font
+\usepackage{helvet}     % sans serif font
+
+\usepackage{amsfonts}
+\usepackage[hidelinks]{hyperref}
+
+\geometry{left=2cm,right=2cm,top=2.0cm,bottom=2.0cm}
+\setlength{\headheight}{17pt}
+\pagestyle{fancy}
+\definecolor{shadecolor}{rgb}{0.0,0.5,0.8}
+\definecolor{subtitlecolor}{rgb}{0.5,0.8,0.9}
+\linespread{0.9}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlist[itemize]{leftmargin=*, itemsep=0.15cm, topsep=0.1cm, parsep=0pt}
+\newlength{\sectiontopspace}
+\setlength{\sectiontopspace}{0.45cm}
+\newlength{\entrytopspace}
+\setlength{\entrytopspace}{0.16cm}
+
+\newcommand{\namefont}[1]{{\normalfont\bfseries\Huge{#1}}}
+\newcommand{\myname}{于\quad 天\quad 池}
+\newcommand{\mydegree}{计算数学博士在读}
+\newcommand{\mywork}{}
+\newdateformat{monthyeardate}{\monthname[\THEMONTH] \THEYEAR}
+\newcommand{\sectionbar}[1]{%
+    \vspace{\sectiontopspace}%
+    \noindent\colorbox{subtitlecolor}{%
+        \parbox{\dimexpr\textwidth-2\fboxsep\relax}{\textcolor{white}{\textsf{\quad #1}}}%
+    }\par\vspace{0.15cm}%
+}
+\newcommand{\educationentry}[4]{%
+    \vspace{\entrytopspace}%
+    \noindent\hspace{0.5cm}\begin{minipage}[t]{15.0cm}
+        \parbox[t]{11.5cm}{\textbf{#1}}\par\vspace{0.05cm}
+        \hspace{0.4cm}\parbox[t]{11.1cm}{\emph{#3}}\makebox[3.5cm][s]{\emph{#2}}\par
+        \if\relax\detokenize{#4}\relax\else\vspace{0.05cm}\hspace{0.4cm}\emph{导师：#4}\fi
+    \end{minipage}\par\vspace{0.15cm}%
+}
+\newcommand{\conferenceentry}[4]{%
+    \vspace{\entrytopspace}%
+    \noindent\hspace{0.5cm}\begin{minipage}[t]{15.0cm}
+        \parbox[t]{11.5cm}{\textbf{#1}}\parbox[t]{3.5cm}{\raggedleft\emph{#2}}\par\vspace{0.05cm}
+        \hspace{0.4cm}\parbox[t]{11.1cm}{\emph{#3}}\parbox[t]{3.5cm}{\raggedleft\emph{#4}}\par
+    \end{minipage}\par\vspace{0.15cm}%
+}
+\newcommand{\workentry}[4]{%
+    \vspace{\entrytopspace}%
+    \noindent\hspace{0.5cm}\begin{minipage}[t]{15.0cm}
+        \textbf{#1}\par
+        \parbox[t]{11.5cm}{\emph{#2}}\makebox[3.5cm][s]{\emph{#3}}\par
+        \if\relax\detokenize{#4}\relax\else\vspace{0.05cm}\hspace{0.4cm}\parbox[t]{14.1cm}{#4}\par\fi
+    \end{minipage}\par\vspace{0.15cm}%
+}
+
+
+\fancyhead[C]{%
+    \colorbox{shadecolor}{%
+        \makebox[\dimexpr\textwidth-2\fboxsep\relax][l]{\textcolor{white}{\textsf{\quad CURRICULUM VITAE}}}%
+    }%
+}
+% \fancyfoot[C]{\thepage}
+
+\renewcommand\headrulewidth{0.0pt}
+
+\begin{document}
+
+\begin{minipage}[c]{7.4cm}
+    \centering\namefont{\myname}
+\end{minipage}
+\hfill
+\begin{minipage}[c]{2.6cm}
+    邮箱(永久)： \\
+    邮箱(工作)： \\
+    电话：
+\end{minipage}%
+\begin{minipage}[c]{4.8cm}
+    \href{mailto:807966083@qq.com}{807966083@qq.com} \\
+    \href{mailto:tianchi.yu@skoltech.ru}{tianchi.yu@skoltech.ru} \\
+    +86 150-2076-6194
+\end{minipage}
+
+\vspace{0.25cm}
+
+\sectionbar{工作经历}
+\workentry{AIRI Institute}{计算智能组，初级研究员}{2025.06 -- 2026.10}{}
+\workentry{百度}{基础模型研发部，实习生}{2024.03 -- 2024.06}{}
+\workentry{腾讯}{互动娱乐事业群，实习生}{2019.09 -- 2020.04}{}
+
+\sectionbar{教育背景}
+\educationentry{Skolkovo Institute of Science and Technology, Russia}{2022.11 -- 至今}{计算数学博士}{\href{https://scholar.google.com/citations?user=5kMqBQEAAAAJ}{Ivan Oseledets}}
+\educationentry{南方科技大学，中国}{2020.09 -- 2022.06}{计算数学硕士}{\href{https://scholar.google.com/citations?user=QNOTvgkAAAAJ}{杨将}}
+\educationentry{南方科技大学，中国}{2016.09 -- 2020.06}{数学与应用数学学士}{\href{https://scholar.google.com/citations?user=RM6TOsUAAAAJ}{汤涛}}
+\sectionbar{专业知识}
+\noindent\hspace{0.5cm}\begin{tabular}{@{}p{3.8cm}p{11.2cm}@{}}
+    \textbf{编程语言：} & Python, \LaTeX, MATLAB \\
+    \textbf{语言：} & 中文（母语），英语 \\
+    \textbf{深度学习框架：} & JAX, PyTorch
+\end{tabular}\par
+
+\newpage
+\sectionbar{博士毕业论文}
+\vspace{\entrytopspace}%
+\noindent\hspace{0.5cm}\begin{minipage}[t]{15.0cm}
+    \textbf{Different Artificial Intelligence Models for Solving Partial Differential Equations}\par\vspace{0.05cm}
+    % \hspace{0.4cm}\parbox[t]{14.1cm}{%
+	% \quad 博士课题聚焦基于人工智能框架求解偏微分方程（PDE），系统围绕神经算子、物理信息神经网络、谱信息神经网络开展研究，解决三类模型面临的一系列问题：1、面向神经算子求解 PDE 场景，提出广义协变性数据增强方案，解决模型训练数据集匮乏、数据生成困难的难题； 2、针对高维 PDE 下 PINN 随机采样分布不均问题，引入伪蒙特卡洛采样策略，优化高维方程求解的采样效率与模型收敛效果； 3、提出谱信息神经网络并针对谱信息神经网络提出重要性随机采样以及基于调和分析的嵌入谱空间先验信息，有效强化模型拟合能力和求解偏微分方程的能力。}\par
+    \vspace{0.3cm}
+    \hspace{0.4cm}\textbf{论文链接：}\url{https://box.skoltech.ru/index.php/s/VIAMnR9cElr8s5b}\par
+    \vspace{0.2cm}
+    \hspace{0.4cm}\textbf{摘要链接：}\url{https://box.skoltech.ru/index.php/s/8Dl6EVlnfO7NsqL}\par
+\end{minipage}\par
+
+\sectionbar{发表的论文}
+\hspace{0.5cm}
+\begin{minipage}[t]{15cm}
+\begin{itemize}
+    \item     \textbf{T. Yu}, and I. Oseledets, “Spectral-Informed Neural Networks Outperform Spectral Methods in High-dimensional PDEs,” in \underline{International Conference on Machine Learning},  PMLR, 2026, pp. 150967-150997. (CORE A*)
+    \item \textbf{T. Yu,} Y. Qi, I. Oseledets, and Shiyi Chen, "Spectral informed neural networks," \textit{Journal of Computational and Applied Mathematics}, doi: https://doi.org/10.1016/j.cam.2025.117178. (JCR Q1)
+    \item \textbf{T. Yu}, and I. Oseledets, “Quasi-Random Physics-informed Neural Networks,” \textit{Neurocomputing}, doi:https://doi.org/10.1016/j.neucom.2026.132913. (JCR Q1)
+    \item \textbf{T. Yu}, J. Qiu, J. Yang, and I. Oseledets, “Sinc Kolmogorov-Arnold Network and Its Applications on Physics-informed Neural Networks,” \textit{Neural Networks} doi:https://doi.org/10.1016/j.neunet.2026.109033. (JCR Q1)
+    \item V. Fanaskov, \textbf{T. Yu}, A. Rudikov, and I. Oseledets, “General covariance data augmentation for neural pde solvers,” in \underline{International Conference on Machine Learning},  PMLR, 2023, pp. 9665–9688. (CORE A*)
+    \item V. Fanaskov, \textbf{T. Yu}, A. Rudikov, and I. Oseledets, “Astral: training physics-informed neural networks with error majorants,” \textit{ICLR 2026 Workshop on AI and Partial Differential Equations}.(CORE A*, workshop)
+\end{itemize}
+\end{minipage}\par
+
+\sectionbar{参与的会议}
+\conferenceentry{International Conference on Machine Learning}{2023.07}{Hawaii, US}{Poster}
+\conferenceentry{Fall into ML}{2023.10}{Moscow, Russia}{Oral}
+\conferenceentry{International Conference on Machine Learning}{2026.07}{Seoul, Korea}{Poster (Spotlight)}
+
+\newpage
+\sectionbar{教学经历}
+\workentry{南方科技大学}{助教，高等数学下}{2018.02 -- 2018.06}{}
+\workentry{南方科技大学}{助教，概率论与数理统计}{2021.09 -- 2022.01}{}
+\workentry{南方科技大学}{助教，高等数学下}{2022.02 -- 2022.06}{}
+\workentry{Skolkovo Institute of Science and Technology}{助教，深度学习}{2023.04 -- 2023.06}{}
+\sectionbar{个人信息}
+\noindent\hspace{0.5cm}\begin{tabular}{@{}p{3.2cm}p{11.8cm}@{}}
+    \textbf{性别：} & 男 \\
+    \textbf{出生日期：} & 1998.07.14 \\
+    \textbf{国籍：} & 中华人民共和国
+\end{tabular}\par
+\end{document}

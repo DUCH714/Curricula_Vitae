@@ -1,0 +1,164 @@
+% !TeX program = xelatex
+% Academic Curriculum Vitae
+
+\documentclass[12pt,a4paper]{report}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{datetime}
+\usepackage{fancyhdr}
+\usepackage{geometry}
+\usepackage{titlesec}
+\usepackage{framed}
+\usepackage{color}
+\usepackage{tabto}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{iftex}
+\usepackage[backend=biber,style=ieee]{biblatex}
+%\usepackage{crimson}    % serif font
+\usepackage{helvet}     % sans serif font
+
+\usepackage{amsfonts}
+
+\usepackage[hidelinks]{hyperref}
+
+\geometry{left=2cm,right=2cm,top=2.0cm,bottom=2.0cm}
+\pagestyle{fancy}
+\setlength{\headheight}{17pt}
+\definecolor{shadecolor}{rgb}{0.0,0.5,0.8}
+\definecolor{subtitlecolor}{rgb}{0.5,0.8,0.9}
+\linespread{0.9}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlist[itemize]{leftmargin=*, itemsep=0.15cm, topsep=0.1cm, parsep=0pt}
+\newlength{\sectiontopspace}
+\setlength{\sectiontopspace}{0.45cm}
+\newlength{\entrytopspace}
+\setlength{\entrytopspace}{0.16cm}
+
+\newcommand{\namefont}[1]{{\normalfont\bfseries\Huge{#1}}}
+\newcommand{\myname}{Tianchi\quad Yu}
+\newcommand{\mydegree}{Ph.D. candidate of Skolkovo Institute of Science and Technology}
+\newcommand{\mywork}{}
+\newdateformat{monthyeardate}{\monthname[\THEMONTH] \THEYEAR}
+\newcommand{\sectionbar}[1]{%
+    \vspace{\sectiontopspace}%
+    \noindent\colorbox{subtitlecolor}{%
+        \parbox{\dimexpr\textwidth-2\fboxsep\relax}{\textcolor{white}{\textsf{\quad #1}}}%
+    }\par\vspace{0.15cm}%
+}
+\newcommand{\educationentry}[4]{%
+    \vspace{\entrytopspace}%
+    \noindent\hspace{0.5cm}\begin{minipage}[t]{15.0cm}
+        \parbox[t]{11.5cm}{\textbf{#1}}\par\vspace{0.05cm}
+        \hspace{0.4cm}\parbox[t]{11.1cm}{\emph{#3}}\parbox[t]{3.5cm}{\raggedleft\emph{#2}}\par
+        \if\relax\detokenize{#4}\relax\else\vspace{0.05cm}\hspace{0.4cm}\emph{Supervisor: #4}\fi
+    \end{minipage}\par\vspace{0.15cm}%
+}
+\newcommand{\conferenceentry}[4]{%
+    \vspace{\entrytopspace}%
+    \noindent\hspace{0.5cm}\begin{minipage}[t]{15.0cm}
+        \parbox[t]{11.5cm}{\textbf{#1}}\parbox[t]{3.5cm}{\raggedleft\emph{#2}}\par\vspace{0.05cm}
+        \hspace{0.4cm}\parbox[t]{11.1cm}{\emph{#3}}\parbox[t]{3.5cm}{\raggedleft\emph{#4}}\par
+    \end{minipage}\par\vspace{0.15cm}%
+}
+\newcommand{\workentry}[4]{%
+    \vspace{\entrytopspace}%
+    \noindent\hspace{0.5cm}\begin{minipage}[t]{15.0cm}
+        \textbf{#1}\par
+        \parbox[t]{11.5cm}{\emph{#2}}\parbox[t]{3.5cm}{\raggedleft\emph{#3}}\par
+        \if\relax\detokenize{#4}\relax\else\vspace{0.05cm}\hspace{0.4cm}\parbox[t]{14.1cm}{#4}\par\fi
+    \end{minipage}\par\vspace{0.15cm}%
+}
+
+
+\fancyhead[C]{%
+    \colorbox{shadecolor}{%
+        \makebox[\dimexpr\textwidth-2\fboxsep\relax][l]{\textcolor{white}{\textsf{\quad CURRICULUM VITAE}}}%
+    }%
+}
+% \fancyfoot[C]{\thepage}
+
+\renewcommand\headrulewidth{0.0pt}
+
+\begin{document}
+
+\begin{minipage}[c]{7.4cm}
+    \centering\namefont{\myname}
+\end{minipage}
+\hfill
+\begin{minipage}[c]{3.9cm}
+    Email (permanent): \\
+    Email (official): \\
+    Phone:
+\end{minipage}%
+\begin{minipage}[c]{4.3cm}
+    \href{mailto:807966083@qq.com}{807966083@qq.com} \\
+    \href{mailto:tianchi.yu@skoltech.ru}{tianchi.yu@skoltech.ru} \\
+    +86 150-2076-6194
+\end{minipage}
+
+\vspace{0.25cm}
+
+\sectionbar{Work Experience}
+% \workentry{Southern University of Science and Technology}{Visiting Scholar, Department of Mathematics}{2026.10 -- Present}{}
+% {Investigated basis decomposition in large language models, interpreted their representational geometry, and analyzed the training dynamics of models trained from scratch. Explored cross-layer basis sharing by representing pretrained layer weights with shared basis vectors and layer-specific coefficients, reducing model size while limiting performance degradation.}
+\workentry{AIRI Institute}{Junior Researcher, Computational Intelligence Group}{2025.06 -- 2026.10}{}
+% {Worked on the engineering deployment of physics-driven AI, neural operators, and diffusion models for weather forecasting, including LaDCast and Aurora. Integrated physical constraints into large-scale weather forecasting models to improve physical consistency and reliability, and fine-tuned models on observational meteorological datasets to enhance time-series forecasting accuracy.}
+\workentry{Baidu}{Intern, Basic Model Research and Development Department}{2024.03 -- 2024.06}{}
+\workentry{Tencent}{Intern, Interactive Entertainment Group}{2019.09 -- 2020.04}{}
+
+\sectionbar{Education}
+\educationentry{Skolkovo Institute of Science and Technology}{2022.11 -- Present}{Ph.D. in Numerical Mathematics}{\href{https://scholar.google.com/citations?user=5kMqBQEAAAAJ}{Ivan Oseledets}}
+\educationentry{Southern University of Science and Technology}{2020.09 -- 2022.06}{Master in Numerical Mathematics}{\href{https://scholar.google.com/citations?user=QNOTvgkAAAAJ}{Jiang Yang}}
+\educationentry{Southern University of Science and Technology}{2016.09 -- 2020.06}{Bachelor in Mathematics and Applied Mathematics}{\href{https://scholar.google.com/citations?user=RM6TOsUAAAAJ}{Tao Tang}}
+
+\sectionbar{Expertise and Technical Strengths}
+\noindent\hspace{0.5cm}\begin{tabular}{@{}p{3.2cm}p{11.8cm}@{}}
+    \textbf{Programming:} & Python, \LaTeX, MATLAB \\
+    \textbf{Language:} & Mandarin (Native), English \\
+    \textbf{Deep Learning:} & JAX, PyTorch
+\end{tabular}\par
+
+\sectionbar{Publication}
+\hspace{0.5cm}
+\begin{minipage}[t]{15cm}
+\begin{itemize}
+    \item     \textbf{T. Yu}, and I. Oseledets, “Spectral-Informed Neural Networks Outperform Spectral Methods in High-dimensional PDEs,” in \underline{International Conference on Machine Learning},  PMLR, 2026, pp. 150967-150997. (CORE A*)
+    \item \textbf{T. Yu,} Y. Qi, I. Oseledets, and Shiyi Chen, "Spectral informed neural networks," \textit{Journal of Computational and Applied Mathematics}, doi: https://doi.org/10.1016/j.cam.2025.117178. (JCR Q1)
+    \item \textbf{T. Yu}, and I. Oseledets, “Quasi-Random Physics-informed Neural Networks,” \textit{Neurocomputing}, doi:https://doi.org/10.1016/j.neucom.2026.132913. (JCR Q1)
+    \item \textbf{T. Yu}, J. Qiu, J. Yang, and I. Oseledets, “Sinc Kolmogorov-Arnold Network and Its Applications on Physics-informed Neural Networks,” \textit{Neural Networks} doi:https://doi.org/10.1016/j.neunet.2026.109033. (JCR Q1)
+    \item V. Fanaskov, \textbf{T. Yu}, A. Rudikov, and I. Oseledets, “General covariance data augmentation for neural pde solvers,” in \underline{International Conference on Machine Learning},  PMLR, 2023, pp. 9665–9688. (CORE A*)
+    \item V. Fanaskov, \textbf{T. Yu}, A. Rudikov, and I. Oseledets, “Astral: training physics-informed neural networks with error majorants,” \textit{ICLR 2026 Workshop on AI and Partial Differential Equations}.(CORE A*, workshop)
+\end{itemize}
+\end{minipage}\par
+
+\newpage
+\sectionbar{Ph.D. Dissertation}
+\vspace{\entrytopspace}%
+\noindent\hspace{0.5cm}\begin{minipage}[t]{15.0cm}
+    \textbf{Different Artificial Intelligence Models for Solving Partial Differential Equations}\par\vspace{0.05cm}
+    % \vspace{0.05cm}\hspace{0.4cm}\parbox[t]{14.1cm}{My doctoral research focuses on solving partial differential equations (PDEs) within artificial intelligence frameworks. The work systematically investigates three major classes of methods: neural operators, physics-informed neural networks, and spectral-informed neural networks. It addresses three key challenges in practical deployment: 1, for PDE solving with neural operators, a generalized covariance-based data augmentation strategy is proposed to mitigate the unaffordable demand of training datasets; 2, for the uneven sampling distributions encountered by PINNs in high-dimensional PDEs, the quasi-Monte Carlo sampling strategy is proposed to improve sampling efficiency and model convergence; 3, spectral-informed neural networks are proposed together with importance-based random sampling and a harmonic-analysis-based approach for embedding spectral-space prior information, effectively enhancing model approximation capability and PDE-solving performance.}\par
+    \vspace{0.3cm}
+    \hspace{0.4cm} \textbf{Dissertation:} \url{https://box.skoltech.ru/index.php/s/VIAMnR9cElr8s5b}\par
+    \vspace{0.2cm}
+    \hspace{0.4cm} \textbf{Abstract:} \url{https://box.skoltech.ru/index.php/s/8Dl6EVlnfO7NsqL}\par
+\end{minipage}\par
+
+\sectionbar{Conference Presentations}
+\conferenceentry{International Conference on Machine Learning}{2023.07}{Hawaii, US}{Poster}{}
+\conferenceentry{Fall into ML}{2023.10}{Moscow, Russia}{Oral}{}
+\conferenceentry{International Conference on Machine Learning}{2026.07}{Seoul, Korea}{Poster (Spotlight)}{}
+
+\sectionbar{Teaching Experience}
+\workentry{Southern University of Science and Technology}{Teaching Assistant, Advanced Mathematics II}{2018.02 -- 2018.06}{}
+\workentry{Southern University of Science and Technology}{Teaching Assistant, Probability and Mathematical Statistics}{2021.09 -- 2022.01}{}
+\workentry{Southern University of Science and Technology}{Teaching Assistant, Advanced Mathematics II}{2022.02 -- 2022.06}{}
+\workentry{Skolkovo Institute of Science and Technology}{Teaching Assistant, Deep Learning}{2023.04 -- 2023.06}{}
+% \workentry{Baidu}{Intern, Basic Framework Group}{2024.02 -- 2024.05}{Reimplemented state-of-the-art neural operator models, including GINO and Transolver, based on the PaddlePaddle deep learning framework, and applied neural operators to industrial simulation tasks such as automotive surface pressure prediction. Improved training efficiency and reduced GPU memory usage through modular architecture optimization and algorithmic integration.}
+\sectionbar{Personal Information}
+\noindent\hspace{0.5cm}\begin{tabular}{@{}p{3.2cm}p{11.8cm}@{}}
+    \textbf{Gender:} & Male \\
+    \textbf{Day of Birth:} & 1998.07.14 \\
+    \textbf{Nationality:} & The People's Republic of China
+\end{tabular}\par
+\end{document}
